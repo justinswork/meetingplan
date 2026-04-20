@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>meetingplan — Create event</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <header class="page">
+      <div>
+        <h1>meetingplan</h1>
+        <div class="sub">Schedule a new event</div>
+      </div>
+      <a href="/">← My events</a>
+    </header>
+
+    <form id="create-form" class="card">
+      <label>
+        <span class="lbl">Event name</span>
+        <input type="text" id="name" required placeholder="Team sync, Game night, Project kickoff…" />
+      </label>
+
+      <label>
+        <span class="lbl">Description <span style="color: var(--muted); font-weight: normal;">(optional)</span></span>
+        <textarea id="description" rows="2" placeholder="What's this event about? Any context participants should know."></textarea>
+      </label>
+
+      <label>
+        <span class="lbl">Possible dates</span>
+        <div id="calendar"></div>
+        <div id="cal-summary" class="cal-summary">No dates selected yet.</div>
+        <span class="hint">Click a date to toggle it on or off. Drag across days to paint a range.</span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" id="time-voting" />
+        <span>Let participants pick specific times of day</span>
+      </label>
+
+      <div id="time-fields" hidden>
+        <div class="row">
+          <label>
+            <span class="lbl">Earliest time</span>
+            <input type="time" id="start-time" value="09:00" />
+          </label>
+          <label>
+            <span class="lbl">Latest time</span>
+            <input type="time" id="end-time" value="17:00" />
+          </label>
+        </div>
+
+        <label>
+          <span class="lbl">Slot size</span>
+          <select id="slot-minutes">
+            <option value="15">15 minutes</option>
+            <option value="30" selected>30 minutes</option>
+            <option value="60">1 hour</option>
+          </select>
+          <span class="hint">Participants will mark availability in blocks of this size.</span>
+        </label>
+
+        <div id="time-error" class="error" style="display:none;"></div>
+
+        <label>
+          <span class="lbl">Time zone</span>
+          <select id="timezone"></select>
+          <span class="hint">Times will be displayed in this zone.</span>
+        </label>
+      </div>
+
+      <label>
+        <span class="lbl">Password <span style="color: var(--muted); font-weight: normal;">(optional)</span></span>
+        <input type="password" id="password" autocomplete="new-password" />
+        <span class="hint">If set, everyone needs it to open the event.</span>
+      </label>
+
+      <div id="error" class="error" style="display:none"></div>
+
+      <div style="display:flex; gap:10px; margin-top: 8px;">
+        <button type="submit" id="submit">Create event</button>
+      </div>
+    </form>
+  </main>
+  <script src="/create.js"></script>
+</body>
+</html>
