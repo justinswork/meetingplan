@@ -1,0 +1,17 @@
+services:
+  meetingplan:
+    build: .
+    image: meetingplan:latest
+    container_name: meetingplan
+    restart: unless-stopped
+    ports:
+      # Host port 3000 -> container 3000. Change the left side if the NAS
+      # already has something on 3000.
+      - "3000:3000"
+    volumes:
+      # SQLite DB is persisted here. The folder is created on first run in the
+      # same directory as this compose file.
+      - ./data:/data
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0

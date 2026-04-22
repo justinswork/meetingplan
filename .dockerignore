@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+.git
+.gitignore
+.github
+.claude
+*.log
+.env
+.DS_Store
+README.md
